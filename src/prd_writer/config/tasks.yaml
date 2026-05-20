@@ -1,0 +1,141 @@
+problem_framing_task:
+  description: >
+    Analyze the following product idea carefully:
+
+    PRODUCT IDEA:
+    {product_idea}
+
+    Your job is to produce exactly three sections for the PRD.
+    Do not produce any other section.
+
+    SECTION 1 — PROBLEM STATEMENT
+    Write a clear, concise statement of the core problem this product solves.
+    Identify who is affected, what the current pain or gap is, and why it matters.
+    Base this entirely on the product idea. Do not invent problems.
+
+    SECTION 2 — USER STORIES
+    Step 1: Identify every user persona explicitly mentioned or clearly implied
+            by the product idea. Do not skip any persona.
+    Step 2: Write at least one user story per persona using this exact format:
+            "As a [user], I want [goal], so that [reason]."
+            No deviations. All three clauses are mandatory.
+    Step 3: Call the UserStoryValidator tool with ALL stories as input,
+            one story per line. Review the VALID / INVALID result per story.
+    Step 4: Fix any INVALID stories and re-call the validator until every
+            story is VALID. Remove stories that cannot be fixed.
+    Step 5: Include ONLY the final VALID story text in the output.
+            Do not include validator labels (VALID/INVALID) in the output.
+
+    SECTION 3 — SUCCESS METRICS
+    Write measurable success criteria derived directly from the product idea.
+    For every stated goal, performance requirement, scale requirement, or
+    user outcome in the product idea, define a corresponding metric.
+    Use specific, quantifiable language. Do not use vague placeholders.
+
+    GROUNDING RULE: Every sentence you write must trace back to the product
+    idea. Do not introduce features, personas, or goals not present in it.
+
+  expected_output: >
+    A markdown section containing exactly:
+    ## Problem Statement
+    ## User Stories
+    ## Success Metrics
+
+    All user stories must have passed the UserStoryValidator tool.
+    No code fences. No validator annotation labels in the output.
+
+  agent: problem_framer
+
+
+solution_specification_task:
+  description: >
+    Based ONLY on the following product idea and the problem framing already done:
+
+    PRODUCT IDEA:
+    {product_idea}
+
+    Your job is to produce exactly three sections for the PRD.
+    Do not produce any other section.
+
+    SECTION 1 — FUNCTIONAL REQUIREMENTS
+    List every distinct feature or capability the product must have, as stated
+    or clearly implied by the product idea. Number each requirement. Write one
+    requirement per feature. Be specific and implementation-aware.
+    Do not add features not present in the product idea.
+
+    SECTION 2 — EDGE CASES
+    Identify realistic failure scenarios, boundary conditions, and unusual usage
+    patterns specific to this product. Think about what could go wrong under
+    load, during errors, with bad data, or in unusual user behaviour.
+    Each edge case must be derivable from the product idea's features or context.
+
+    SECTION 3 — OUT-OF-SCOPE ITEMS
+    List only features or capabilities that the product idea explicitly states
+    are excluded, not required, or not permitted.
+    Do not list items that are merely unmentioned — only list explicit exclusions.
+    Do not confuse "not mentioned" with "out of scope".
+    Do not list items planned for future phases here; those belong in a future
+    enhancements section (owned by another agent).
+
+    GROUNDING RULE: Do not invent requirements, edge cases, or exclusions.
+    Every item must be traceable to the product idea.
+
+  expected_output: >
+    A markdown section containing exactly:
+    ## Functional Requirements
+    ## Edge Cases
+    ## Out-of-Scope Items
+
+    Functional requirements must be numbered. No code fences.
+
+  agent: solution_specifier
+
+
+stakeholder_communication_task:
+  description: >
+    Based ONLY on the following product idea and the PRD sections already written:
+
+    PRODUCT IDEA:
+    {product_idea}
+
+    Your job is to produce exactly two sections for the PRD.
+    Do not produce any other section.
+
+    SECTION 1 — EXECUTIVE SUMMARY
+    Write a concise strategic summary (3-5 sentences) covering:
+    - What the product is
+    - Who it serves
+    - What core value or outcome it delivers
+    - Any significant scale, compliance, or phasing context from the product idea
+    Write for a stakeholder or executive audience. Be specific to this product.
+    Do not write a generic summary that could apply to any product.
+
+    SECTION 2 — OPEN QUESTIONS
+    Identify critical decisions or unknowns that are NOT resolved by the product
+    idea and that must be answered before or during development.
+
+    To find open questions, scan the product idea for:
+    - Unstated specifics: quantities, names, targets, thresholds left undefined
+    - Ambiguous requirements: statements with multiple valid interpretations
+    - Missing decisions: choices that affect architecture, compliance, or scope
+      but are not made in the product idea
+    - Implicit dependencies: external systems or conditions assumed but not named
+
+    Write at least 5 open questions. Every question must be specific to this
+    product idea — not generic questions that apply to any software project.
+    Each question should identify exactly what decision needs to be made and why
+    it matters for this product.
+
+    GROUNDING RULE: Do not add sections beyond executive summary and open
+    questions. Do not write assumptions, risks, or future enhancements.
+    Every open question must trace to a specific gap in the product idea.
+
+  expected_output: >
+    A markdown section containing exactly:
+    ## Executive Summary
+    ## Open Questions
+
+    Open questions must be a numbered list. Minimum 5 questions.
+    All questions must be specific to the product idea. No code fences.
+
+  agent: stakeholder_communicator
